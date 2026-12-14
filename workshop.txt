@@ -1,27 +1,29 @@
 version=1
 id=3041733782
 title=Spongie's Hairstyle Unlocker
-description=[h1][b]Used to be called Spongie's Hair API[/b][/h1]
-description=
-description=[quote]
-description=[h1][b]RESUBSCRIBE TO THE MOD BEFORE COMMENTING THAT IT DOESN'T WORK[/b][/h1]
-description=[h1]Supports B41 and B42[/h1]
-description=
-description=[h1][b]LOAD THIS MOD AFTER IMPROVED HAIR MENU OR IT WON'T WORK[/b][/h1]
-description=[/quote]
-description=
-description=[quote]
-description=[h1]Features[/h1]
-description=[list]
-description=    [*][b]All hairstyles of the same length are available when cutting your hair[/b]
-description=
-description=    [*][b]Modded hairstyles can require hair gel/spray and can be permanently flattened when wearing hats[/b]
-description=
-description=    [*][b]Fixes a bug where hair growth is reset when tying and untying ponytail hairstyles[/b]
-description=[/list]
-description=[/quote]
-description=
-description=[url=https://github.com/LazySpongie/SpongieHairAPI]View on Github[/url]
-description=[url=https://ko-fi.com/lazyspongie]Support me on Ko-Fi[/url]
+description=[h1][b]Used to be called Spongie's Hair API[/b][/h1]
+description=
+description=[quote]
+description=[h1][b]SERVER OWNERS DELETE "steam/steamapps/content/108600/3041733782" AND THEN RESUBSCRIBE TO UPDATE THE MOD[/b][/h1]
+description=
+description=[h1]Supports B41 and B42[/h1]
+description=
+description=[h1][b]LOAD THIS MOD AFTER IMPROVED HAIR MENU OR IT WON'T WORK[/b][/h1]
+description=[/quote]
+description=
+description=[quote]
+description=[h1]Features[/h1]
+description=[list]
+description=    [*][b]All hairstyles of the same length are available when cutting your hair[/b]
+description=
+description=    [*][b]Modded hairstyles can require hair gel/spray and can be permanently flattened when wearing hats[/b]
+description=
+description=    [*][b]Fixes a bug where hair growth is reset when tying and untying ponytail hairstyles[/b]
+description=[/list]
+description=[/quote]
+description=
+description=[url=https://github.com/LazySpongie/SpongieHairAPI]View on Github[/url]
+description=[url=https://ko-fi.com/lazyspongie]Support me on Ko-Fi[/url]
+description=
 tags=Build 41;Build 42;Misc;Multiplayer;Realistic
 visibility=public
