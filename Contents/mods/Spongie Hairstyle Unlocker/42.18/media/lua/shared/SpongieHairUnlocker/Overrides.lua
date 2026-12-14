@@ -54,8 +54,36 @@ function ISCutHair:complete()
 	return true
 end
 
+
+local function doClothing(character, item)
+	local bodylocation = item:getBodyLocation()
+	if bodylocation == "" then return end
+
+	character:setWornItem(bodylocation, item);
+	
+	local itemName = item:getName()
+
+	local isHat = (bodylocation == ItemBodyLocation.HAT or bodylocation == ItemBodyLocation.FULL_HAT)
+	if not isHat then return end
+	
+	local isBandanaOrVisor = itemName:contains("Band") or itemName:contains("Visor")
+	if isBandanaOrVisor then return end
+
+	local SpongieHairAPI = require("SpongieHairUnlocker/SpongieHairAPI")
+	local flatHair = SpongieHairAPI:GetFlatHair(character:getHumanVisual():getHairModel())
+
+	if not flatHair then return end
+
+	character:getHumanVisual():setHairModel(flatHair)
+	character:resetModel()
+end
+
+
 ---@diagnostic disable-next-line: duplicate-set-field
 function ISWearClothing:complete()
+    if self.item == nil then
+        return false
+    end
 	if self:isAlreadyEquipped(self.item) then
 		return false;
 	end
@@ -73,25 +101,7 @@ function ISWearClothing:complete()
 		self.character:setWornItem(self.item:canBeEquipped(), self.item);
 
 	elseif self.item:getCategory() == "Clothing" or self.item:getCategory() == "AlarmClock" then
-
-		if self.item:getBodyLocation() ~= "" then
-			self.character:setWornItem(self.item:getBodyLocation(), self.item);
-			
-			local SpongieHairAPI = require("SpongieHairUnlocker/SpongieHairAPI")
-			local flatHair = SpongieHairAPI:GetFlatHair(self.character:getHumanVisual():getHairModel())
-
-			-- print("CHECKING IF HAIR SHOULD BE FLATTENED")
-			-- print(self.character:getHumanVisual():getHairModel())
-			-- print(flatHair)
-
-			--flatten hair (we only flat if the item is not a bandage or bandana)
-			if flatHair then
-				if (self.item:getBodyLocation() == ItemBodyLocation.HAT or self.item:getBodyLocation() == ItemBodyLocation.FULL_HAT) and not self.item:getName():contains("Band") and not self.item:getName():contains("Visor")  then
-					self.character:getHumanVisual():setHairModel(flatHair);
-					self.character:resetModel();
-				end
-			end
-		end
+		doClothing(self.character, self.item)
 	end
 	return true;
 end
